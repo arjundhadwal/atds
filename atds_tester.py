@@ -10,7 +10,7 @@ Runs a series of tests on the atds module, including looking at
 @version 2017-03-13
 """
 
-from ATDS.atds import *
+from atds import *
 
 def main():
 
