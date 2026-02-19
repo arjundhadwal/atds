@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""
+atds.py
+An ongoing file that we will continually add class definitions
+to in order to keep track of and implement data structures.
+"""
+
+__author__ = "Arjun Dhadwal"
+__version__ = "02-19-26"
+
+class Stack(object):
+    def __init__(self):
+        self.list = []
+
+    def push(self, item):
+        """
+        Adds an item to the end of the stack.
+        """
+        self.list.append(item)
+
+    def pop(self):
+        """
+        Removes an item from the end of the stack.
+        """
+        if len(self.list)>0:
+            return self.list.pop()
+    
+    def peek(self):
+        """
+        Gets the top item from the stack
+        """
+        if len(self.list)>0:
+            return self.list[-1]
+        
+    def is_empty(self):
+        """
+        Returns true if the stack is empty, false otherwise.
+        """
+        return len(self.list) == 0
+    
+    def size(self):
+        """
+        Returns the length of the stack.
+        """
+        return len(self.list)
+    
+    def __repr__(self)->str:
+        return "Stack"+str(self.list)
+    
+class Queue(object):
+    """
+    The Queue class. List datastructure that is FI-FO. The head is stored at index 0.
+    """
+    def __init__(self):
+        self.queue = []
+
+    def enqueue(self,item)->None:
+        """
+        Adds an item to the queue.
+        
+        :param item: Item to add to the queue.
+        """
+        self.queue.append(item)
+
+    def dequeue(self):
+        """
+        Removes and returns the item at the front of the queue.
+        """
+        if len(self.queue)>0:
+            return self.queue.pop(0)
+
+    def peek(self):
+        """
+        Returns the first item in the queue.
+        """
+        if len(self.queue)>0:
+            return self.queue[0]
+    
+    def size(self)->int:
+        """
+        Returns the size of the queue.
+        
+        :return: Integer length of the queue
+        :rtype: int
+        """
+        return len(self.queue)
+    
+    def is_empty(self)->bool:
+        """
+        Checks whether the array has elements or not
+        
+        :return: Whether or not the queue is empty
+        :rtype: bool
+        """
+        return len(self.queue) == 0
+    
+    def __repr__(self)->str:
+        return "Queue"+str(self.queue)
+    
+class Deque(object):
+    """
+    The Deque, or double-ended queue, class. 
+    """
+    def __init__(self):
+        self.deque = []
+
+    #front is item zero, rear is end of the array
+
+    def add_front(self, item):
+        """
+        Adds an item to the front of the deque.
+        """
+        self.deque.insert(0,item)
+
+    def add_rear(self,item):
+        """
+        Adds an item to the back of the deque.
+        """
+        self.deque.append(item)
+
+    def remove_front(self):
+        """
+        Removes and returns the item at the front of the queue.
+        """
+        if len(self.deque)>0:
+            return self.deque.pop(0)
+    
+    def remove_rear(self):
+        """
+        Removes and returns the item at the back of the queue.
+        """
+        if len(self.deque)>0:
+            return self.deque.pop()
+    
+    def size(self):
+        """
+        Returns the size of the deque.
+        """
+        return len(self.deque)
+    
+    def is_empty(self):
+        """
+        Checks if the deque is empty. Returns True if it is empty.
+        """
+        return len(self.deque) == 0
+    
+    def peek_front(self):
+        """
+        Returns the first item in the queue.
+        """
+        if len(self.deque)>0:
+            return self.deque[0]
+        
+    def peek_rear(self):
+        """
+        Returns the last item in the queue.
+        """
+        if len(self.deque)>0:
+            return self.deque[-1]
+    
+    def __repr__(self)->str:
+        return "Deque"+str(self.deque)
