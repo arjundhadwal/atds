@@ -3,6 +3,7 @@
 atds.py
 An ongoing file that we will continually add class definitions
 to in order to keep track of and implement data structures.
+Currently contains Stack, Queue, and Deque implementations.
 """
 
 __author__ = "Arjun Dhadwal"
@@ -160,3 +161,9 @@ class Deque(object):
     
     def __repr__(self)->str:
         return "Deque"+str(self.deque)
+    
+def main():
+    pass
+
+if __name__ == "__main__":
+    main()
