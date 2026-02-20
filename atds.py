@@ -162,6 +162,25 @@ class Deque(object):
     def __repr__(self)->str:
         return "Deque"+str(self.deque)
     
+class Node(object):
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+    
+    def __repr__(self)->str:
+        return "Node(data= "+str(self.data)+",next= "+str(self.next)+")"
+    
+    def set_data(self, new_data):
+        self.data = new_data
+    def get_data(self):
+        return self.data
+    
+    def set_next(self,new_next):
+        self.next = new_next
+    def get_next(self):
+        return self.next
+    
+    
 def main():
     pass
 
