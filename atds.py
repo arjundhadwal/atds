@@ -180,9 +180,53 @@ class Node(object):
     def get_next(self):
         return self.next
     
+class UnorderedList(object):
+    def __init__(self):
+        self.head = None
+
+    def __repr__(self) -> str:
+        result = "UnorderedList["
+        while self.head != None:
+            result += f", {str(self.head)}" ##Found this solution on google for f strings.
+            self.head = self.head.get_next()
+        result += "]"
+        return result
     
+    def add(self, item):
+        new = Node(item)
+        new.set_next(self.head)
+        self.head = new   
+
+    def length(self):
+        node_count = 0
+        current = self.head
+        while current != None:
+            node_count+=1
+            current = current.get_next()
+        return node_count
+    
+    def remove(self, item):
+        prev = None
+        current = self.head
+        while current != None:
+            if current.get_data ==  item:
+                if prev == None:
+                    self.head = current.get_next()
+                else:
+                    prev.set_next(current.get_next())
+            else:
+                prev = current
+                current = current.get_next()
+        return 
+
+
 def main():
-    pass
+    ul = UnorderedList()
+    ul.add(1)
+    ul.add("beans")
+    ul.add(2.7128)
+    print(ul)
+
 
 if __name__ == "__main__":
     main()
