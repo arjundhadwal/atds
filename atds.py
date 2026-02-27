@@ -221,11 +221,12 @@ class UnorderedList(object):
 
 
 def main():
-    ul = UnorderedList()
-    ul.add(1)
-    ul.add("beans")
-    ul.add(2.7128)
-    print(ul)
+    #ul = UnorderedList()
+    #ul.add(1)
+    #ul.add("beans")
+    #ul.add(2.7128)
+    #print(ul)
+    pass
 
 
 if __name__ == "__main__":
