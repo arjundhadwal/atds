@@ -218,6 +218,19 @@ class UnorderedList(object):
                 prev = current
                 current = current.get_next()
         return 
+    
+    def pop(self):
+        if self.head!=None:
+            return None
+        head = self.head
+        prev = Node(None) #Stops python from whining WHAT IF THIS VAR IS UNASSIGNED!!!!!!!!!!
+        while head != None:
+            prev = head
+            head = head.get_next()
+        prev.set_next(None)
+        return prev.get_data()
+        
+
 
 
 def main():
