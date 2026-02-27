@@ -187,7 +187,7 @@ class UnorderedList(object):
     def __repr__(self) -> str:
         result = "UnorderedList["
         while self.head != None:
-            result += f", {str(self.head)}" ##Found this solution on google for f strings.
+            result += f"{str(self.head)}, " ##Found this solution on google for f strings.
             self.head = self.head.get_next()
         result += "]"
         return result
@@ -234,12 +234,16 @@ class UnorderedList(object):
 
 
 def main():
-    #ul = UnorderedList()
-    #ul.add(1)
-    #ul.add("beans")
-    #ul.add(2.7128)
-    #print(ul)
-    pass
+    ul = UnorderedList()
+    ul.add("Data 1")
+    ul.add("Data 2")
+    ul.add("Data 3")
+    print("\n")
+    print(ul)
+    print("\n")
+    ul.pop()
+    print(ul)
+    print("\n")
 
 
 if __name__ == "__main__":
