@@ -187,7 +187,7 @@ class UnorderedList(object):
     #head: Node ###type hinting???? found on google
 
     def __init__(self):
-        self.head = Node(None)
+        self.head = None
 
     def __repr__(self) -> str:
         result = "UnorderedList["
@@ -198,10 +198,10 @@ class UnorderedList(object):
         return result
     
     def add(self, item):
-        new = Node(item)
+        new_node = Node(item)
         if self.head != None:
-            new.set_next(self.head)
-        self.head = new   
+            new_node.set_next(self.head)
+        self.head = new_node
 
     def append(self, item):
         if self.head == None:
@@ -291,7 +291,7 @@ class UnorderedList(object):
             return current
         
         else:
-            for i in range(n):
+            for i in range(n+1):
                 prev = current
                 current = current.get_next()
             if current.get_next() != None and prev != None:
@@ -310,7 +310,7 @@ def main():
     print("\n")
     print(ul)
     print("\n")
-    print(ul.pop())
+    print(ul.pop(1))
     print(ul)
     print("\n")
 
