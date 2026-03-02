@@ -173,9 +173,12 @@ class Node(object):
     def set_data(self, new_data)->None:
         self.data = new_data
     def get_data(self):
-        return self.data
+        try:
+            return self.data
+        except:
+            return None ###Safety I have added. Learned it from the testers.
     
-    def set_next(self,new_next:"Node")->None:
+    def set_next(self,new_next)->None:
         self.next = new_next
     def get_next(self)->"Node":
         return self.next # type: ignore Seen on google
@@ -273,19 +276,29 @@ class UnorderedList(object):
         return 
     
     def pop(self, n=-1): ### NOT WORKING
-        if self.head==None:
+        if self.head == None:
             return None
-        else:
-            cur = self.head
-            prev = Node(None)
-            while cur.get_next() != None:
-                prev = cur
-                cur = cur.get_next()
-            if prev == None:
-                self.head = None
-            else:
+        prev = None
+        current = self.head
+        if n==-1:
+            while current.get_next().get_data() != None:
+                prev = current
+                current = current.get_next()
+            if prev != None: ###if length >1 cut the previous link
                 prev.set_next(None)
-        return cur.get_data()
+            else: ###or if previous doesnt exist, remove all elements.
+                self.head = None
+            return current
+        
+        else:
+            for i in range(n):
+                prev = current
+                current = current.get_next()
+            if current.get_next() != None and prev != None:
+                prev.set_next(current.get_next()) ##cutting and stitching link
+            elif prev != None:
+                prev.set_next(None) ###cutting link
+            return current
         
 
 
