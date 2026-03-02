@@ -196,7 +196,8 @@ class UnorderedList(object):
     
     def add(self, item):
         new = Node(item)
-        new.set_next(self.head)
+        if self.head != None:
+            new.set_next(self.head)
         self.head = new   
 
     def append(self, item):
