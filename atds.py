@@ -170,19 +170,21 @@ class Node(object):
     def __repr__(self)->str:
         return "Node(data= "+str(self.data)+",next= "+str(self.next)+")"
     
-    def set_data(self, new_data):
+    def set_data(self, new_data)->None:
         self.data = new_data
     def get_data(self):
         return self.data
     
-    def set_next(self,new_next):
+    def set_next(self,new_next:"Node")->None:
         self.next = new_next
-    def get_next(self):
-        return self.next
+    def get_next(self)->"Node":
+        return self.next # type: ignore Seen on google
     
 class UnorderedList(object):
+    #head: Node ###type hinting???? found on google
+
     def __init__(self):
-        self.head = None
+        self.head = Node(None)
 
     def __repr__(self) -> str:
         result = "UnorderedList["
@@ -197,6 +199,15 @@ class UnorderedList(object):
         new.set_next(self.head)
         self.head = new   
 
+    def append(self, item):
+        if self.head == None:
+            return
+        current = self.head
+        while current.get_data != None:
+            current = current.get_next()
+        new = Node(item)
+        current.set_next(new)
+
     def length(self):
         node_count = 0
         current = self.head
@@ -205,11 +216,52 @@ class UnorderedList(object):
             current = current.get_next()
         return node_count
     
-    def remove(self, item):
+    def search(self, item):
+        if self.head == None:
+            return None
+        current = self.head
+        while current.get_data() != None:
+            if current.get_data() == item:
+                return True
+            current = current.get_next()
+        return False
+    
+    def insert(self, item, index):
+        if self.head == None:
+            return
+        new = Node(item)
         prev = None
         current = self.head
-        while current != None:
-            if current.get_data ==  item:
+        for i in range(index): ###getting to the desired index....
+            prev = current
+            current = current.get_next()
+        if prev == None: ###Stops vscode from throwing a tantrum
+            return
+        prev.set_next(new)
+        new.set_next(current)
+
+    def index(self, item)->int:
+        if self.head == None:
+            return -1
+        index = 0
+        current = self.head
+        while current.get_data() != None:
+            if current.get_data() == item:
+                return index
+            index += 1
+            current = current.get_next()
+        return -1
+
+    def is_empty(self)->bool:
+        return self.head == None
+
+    def remove(self, item):
+        if self.head == None:
+            return None
+        prev = None
+        current = self.head
+        while current.get_data() != None:
+            if current.get_data() ==  item:
                 if prev == None:
                     self.head = current.get_next()
                 else:
@@ -219,16 +271,20 @@ class UnorderedList(object):
                 current = current.get_next()
         return 
     
-    def pop(self):
-        if self.head!=None:
+    def pop(self, n=-1): ### NOT WORKING
+        if self.head==None:
             return None
-        head = self.head
-        prev = Node(None) #Stops python from whining WHAT IF THIS VAR IS UNASSIGNED!!!!!!!!!!
-        while head != None:
-            prev = head
-            head = head.get_next()
-        prev.set_next(None)
-        return prev.get_data()
+        else:
+            cur = self.head
+            prev = Node(None)
+            while cur.get_next() != None:
+                prev = cur
+                cur = cur.get_next()
+            if prev == None:
+                self.head = None
+            else:
+                prev.set_next(None)
+        return cur.get_data()
         
 
 
@@ -237,11 +293,10 @@ def main():
     ul = UnorderedList()
     ul.add("Data 1")
     ul.add("Data 2")
-    ul.add("Data 3")
     print("\n")
     print(ul)
     print("\n")
-    ul.pop()
+    print(ul.pop())
     print(ul)
     print("\n")
 
