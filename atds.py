@@ -198,12 +198,18 @@ class UnorderedList(object):
         return result
     
     def add(self, item):
+        """
+        Inserts an item into the first slot of the unordered list and links it by "shifting" all other items down a position.
+        """
         new_node = Node(item)
         if self.head != None:
             new_node.set_next(self.head)
         self.head = new_node
 
     def append(self, item):
+        """
+        Adds an item onto the end of the unordered list and sets the previous item's pointer to the new Node.
+        """
         if self.head == None:
             return
         current = self.head
@@ -221,6 +227,9 @@ class UnorderedList(object):
         return node_count
     
     def search(self, item):
+        """
+        Returns True if item exists in the list, False if not.
+        """
         if self.head == None:
             return None
         current = self.head
@@ -245,6 +254,9 @@ class UnorderedList(object):
         new.set_next(current)
 
     def index(self, item)->int:
+        """
+        Gets the index of an item in the list. Returns integer index or -1 if it is not present.
+        """
         if self.head == None:
             return -1
         index = 0
@@ -337,10 +349,8 @@ def main():
     ul.add("Data 2")
     print("\n")
     print(ul)
-    print("\n")
-    print(ul.pop(1))
-    print(ul)
-    print("\n")
+
+    
 
 
 if __name__ == "__main__":
