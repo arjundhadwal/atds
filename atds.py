@@ -300,6 +300,34 @@ class UnorderedList(object):
                 prev.set_next(None) ###cutting link
             return current
         
+    def _ULpeek_(self): #Not to be used outside atds
+        cur = self.head
+        if cur == None:
+            return None
+        else:
+            while cur.get_next() != None:
+                cur = cur.get_next()
+            return cur.get_data()
+
+        
+class ULStack(object):
+    def __init__(self) -> None:
+        self.ul = UnorderedList()
+
+    def push(self, item):
+        self.ul.append(item)
+
+    def pop(self, item):
+        return self.ul.pop()
+    
+    def peek(self):
+        return self.ul._ULpeek_()
+    
+    def size(self):
+        return self.ul.length()
+    
+    def is_empty(self):
+        return self.ul.head == None
 
 
 
