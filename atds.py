@@ -168,7 +168,7 @@ class Node(object):
         self.next = None
     
     def __repr__(self)->str:
-        return "Node(data= "+str(self.data)+",next= "+str(self.next)+")"
+        return str(self.data)
     
     def set_data(self, new_data)->None:
         self.data = new_data
@@ -193,7 +193,7 @@ class UnorderedList(object):
         result = "UnorderedList["
         item = self.head
         while item != None:
-            result += f"{str(self.head)}, " ##Found this solution on google for f strings.
+            result += f"{str(item)}," ##Found this solution on google for f strings.
             item = item.get_next()
         result += "]"
         return result
@@ -234,7 +234,7 @@ class UnorderedList(object):
         if self.head == None:
             return None
         current = self.head
-        while current.get_data() != None:
+        while current != None:
             if current.get_data() == item:
                 return True
             current = current.get_next()
@@ -321,17 +321,24 @@ class UnorderedList(object):
             while cur.get_next() != None:
                 cur = cur.get_next()
             return cur.get_data()
-
         
-class ULStack(object):
+    def get(self,index):
+        cur = self.head
+        if cur == None:
+            return None
+        for i in range(index):
+            cur = cur.get_next()
+        return cur.get_data()
+        
+class UnorderedListStack(object):
     def __init__(self) -> None:
         self.ul = UnorderedList()
 
     def push(self, item):
-        self.ul.append(item)
+        self.ul.add(item)
 
-    def pop(self, item):
-        return self.ul.pop()
+    def pop(self):
+        return self.ul.pop(n=0)
     
     def peek(self):
         return self.ul._ULpeek_()
