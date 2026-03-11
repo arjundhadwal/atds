@@ -304,13 +304,15 @@ class UnorderedList(object):
             return current
         
         else:
-            for i in range(n+1):
+            for i in range(n):
                 prev = current
                 current = current.get_next()
             if current.get_next() != None and prev != None:
                 prev.set_next(current.get_next()) ##cutting and stitching link
             elif prev != None:
                 prev.set_next(None) ###cutting link
+            else:
+                self.head = current.get_next()
             return current
         
     def _ULpeek_(self): #Not to be used outside atds
@@ -333,15 +335,18 @@ class UnorderedList(object):
 class UnorderedListStack(object):
     def __init__(self) -> None:
         self.ul = UnorderedList()
+    
+    def __repr__(self):
+        return "UnorderedListStack["+str(self.ul)[14:]
 
     def push(self, item):
         self.ul.add(item)
 
     def pop(self):
-        return self.ul.pop(n=0)
+        return self.ul.pop(0)
     
     def peek(self):
-        return self.ul._ULpeek_()
+        return self.ul.head
     
     def size(self):
         return self.ul.length()
@@ -352,18 +357,20 @@ class UnorderedListStack(object):
 
 
 def main():
-    ul = UnorderedList()
-    ul.add("Data 1")
-    ul.add("Data 2")
-    ul.add("Data 3")
-    print()
-    print(ul)
-    print()
-    print(ul.head)
-    print()
-    ul.pop()
-
-    print(ul)
+    uls = UnorderedListStack()
+    uls.push("1")
+    uls.push("2")
+    uls.push("3")
+    print(uls)
+    print(uls.peek())
+    print(uls.pop())
+    print(uls)
+    print(uls.size())
+    print(uls.is_empty())
+    uls.pop()
+    uls.pop()
+    print(uls)
+    print(uls.is_empty())
 
 
 
