@@ -203,8 +203,8 @@ class UnorderedList(object):
         Inserts an item into the first slot of the unordered list and links it by "shifting" all other items down a position.
         """
         new_node = Node(item)
-        if self.head != None:
-            new_node.set_next(self.head)
+        #if self.head != None:
+        new_node.set_next(self.head)
         self.head = new_node
 
     def append(self, item):
@@ -302,7 +302,10 @@ class UnorderedList(object):
             else: ###or if previous doesnt exist, remove all elements.
                 self.head = None
             return current
-        
+        elif n==0:
+            replacement = current.get_next()
+            self.head=replacement
+            return current
         else:
             for i in range(n):
                 prev = current

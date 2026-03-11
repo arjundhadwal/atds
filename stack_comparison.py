@@ -22,16 +22,26 @@ def testStackPush(s,elements:int):
         s.push(i)
     stop = time.time()
     return stop - start
-        
-        
+
+def testStackPop(s,elements:int):
+    for i in range(elements):
+        s.push(i)
+    start=time.time()
+    for i in range(elements):
+        s.pop()
+    stop = time.time()
+    return stop-start
+
 
 def main():
-    START, END = 10000, 1000001
+    START, END = 0, 50001
     STEP = (END - START) // 500
 
     x = []
     y_list = []
+    y_list2 = []
     y_ul = []
+    y_ul2 = []
 
     for test_size in range(START, END, STEP):
 
@@ -39,16 +49,22 @@ def main():
         stack2 = UnorderedListStack()
 
         test1 = testStackPush(stack1, test_size)
+        test1p = testStackPop(stack1, test_size)
         test2 = testStackPush(stack2, test_size)
+        test2p = testStackPop(stack2, test_size)
 
         x.append(test_size)
         y_list.append(test1)
+        y_list2.append(test1p)
         y_ul.append(test2)
+        y_ul2.append(test2p)
 
-        print(test_size, test1, test2)
+        print(test_size, test1, test2, test1p, test2p)
 
     plt.plot(x, y_list, 'ro', label="List Stack")
     plt.plot(x, y_ul, 'bo', label="UnorderedList Stack")
+    plt.plot(x, y_list2, "rv", label = "List Stack Pop")
+    plt.plot(x, y_ul2, "bv", label = "ULStack Pop")
 
     plt.title("Execution Time vs. Stack Size")
     plt.xlabel("stack size")
