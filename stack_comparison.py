@@ -34,8 +34,8 @@ def testStackPop(s,elements:int):
 
 
 def main():
-    START, END = 0, 50001
-    STEP = (END - START) // 500
+    START, END = 0, 100001
+    STEP = (END - START) // 20
 
     x = []
     y_list = []
@@ -65,6 +65,16 @@ def main():
     plt.plot(x, y_ul, 'bo', label="UnorderedList Stack")
     plt.plot(x, y_list2, "rv", label = "List Stack Pop")
     plt.plot(x, y_ul2, "bv", label = "ULStack Pop")
+    
+    m1, b1 = numpy.polyfit(x, y_list, deg=1)
+    m2, b2 = numpy.polyfit(x, y_ul, deg=1)
+    m3, b3 = numpy.polyfit(x, y_list2, deg=1)
+    m4, b4 = numpy.polyfit(x, y_ul2, deg=1)
+
+    plt.axline((0,b1),slope=m1, color="red", label="ListStackPush Best Fit")
+    plt.axline((0,b2),slope=m2, color="blue", label="ULStackPush Best Fit")
+    plt.axline((0,b3),slope=m3, color="red", linestyle="--", label="ListStackPop Best Fit")
+    plt.axline((0,b4),slope=m4, color="blue", linestyle="--", label="ULStackPop Best Fit")
 
     plt.title("Execution Time vs. Stack Size")
     plt.xlabel("stack size")
