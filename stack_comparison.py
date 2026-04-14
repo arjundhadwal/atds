@@ -1,5 +1,5 @@
 #!usr/bin/env python3
-from atds import Stack, UnorderedListStack
+from advtop_datastructures.atds import Stack, UnorderedListStack
 import numpy
 import matplotlib.pyplot as plt
 import time
