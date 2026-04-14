@@ -357,7 +357,69 @@ class UnorderedListStack(object):
     def is_empty(self):
         return self.ul.head == None
 
+class HashTable:
+    def __init__(self, size:int):
+        self.size = size
+        self.entries = 0
+        self.slots = [None for i in range(size)]
+        self.data = [None for i in range(size)]
 
+    def __repr__(self)->str:
+        string = "HashTable["
+        for i in range(self.size):
+            string+=("("+str(self.slots[i])+","+str(self.data[i])+"), ")
+        string += "]"
+        return string
+
+    def hash_function(self,key):
+        return key%self.size
+    
+    def linear_probe(self, startIndex)->int:
+        index = startIndex
+        while self.data[index]!=None and self.entries<self.size:
+            index=(index+1)%self.size
+        return index
+    
+    def __len__(self):
+        return self.entries
+
+    def put(self, key, value)->None:
+        hashIndex = self.hash_function(key)
+        if self.slots[hashIndex] == key: #Key exists, replacing
+            self.data[hashIndex] = value
+        else:
+            toInsertIndex = self.linear_probe(hashIndex) #Key does not exist.
+            self.slots[toInsertIndex] = key 
+            self.data[toInsertIndex] = value
+            self.entries +=1 #adding an entry.
+
+    def get(self, key):
+        if self.slots[self.hash_function(key)] == key:
+            return self.data[key%self.size]
+        else:
+            index = self.hash_function(key)
+            while self.data[index]!=None:
+                if self.slots[index] == key:
+                    return self.data[index]
+                index=(index+1)%self.size
+            return None
+    
+    def delete(self,key): #Not required by assignment description on crashwhite.
+        if self.slots[self.hash_function(key)] == key:
+            data = self.data[self.hash_function(key)]
+            self.data[self.hash_function(key)] = None
+            self.slots[self.hash_function(key)] = None
+            return data
+        else:
+            index = self.hash_function(key)
+            while index<self.size and self.data[index]!=None:
+                if self.slots[index] == key:
+                    data = self.data[index]
+                    self.data[index] = None
+                    self.slots[index] = None
+                    return data
+                index+=1
+            return None
 
 def main():
     uls = UnorderedListStack()
