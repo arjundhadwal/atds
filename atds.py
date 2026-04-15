@@ -212,9 +212,9 @@ class UnorderedList(object):
         Adds an item onto the end of the unordered list and sets the previous item's pointer to the new Node.
         """
         if self.head == None:
-            return
+            self.head=Node(item)
         current = self.head
-        while current.get_data != None:
+        while current != None and current.get_next() != None:
             current = current.get_next()
         new = Node(item)
         current.set_next(new)
@@ -274,10 +274,10 @@ class UnorderedList(object):
 
     def remove(self, item):
         if self.head == None:
-            return None
+            return
         prev = None
         current = self.head
-        while current.get_data() != None:
+        while current != None:
             if current.get_data() ==  item:
                 if prev == None:
                     self.head = current.get_next()
@@ -286,7 +286,7 @@ class UnorderedList(object):
             else:
                 prev = current
                 current = current.get_next()
-        return 
+        return
     
     def pop(self, n=-1): ### NOT WORKING
         if self.head == None:
@@ -357,7 +357,7 @@ class UnorderedListStack(object):
     def is_empty(self):
         return self.ul.head == None
 
-class HashTable:
+class HashTable(object):
     def __init__(self, size:int):
         self.size = size
         self.entries = 0
@@ -421,6 +421,54 @@ class HashTable:
                 index+=1
             return None
 
+class BinaryTree(object):
+    def __init__(self, data, left=None, right=None):
+        self.left_child = left
+        self.right_child = right
+        self.data = data
+
+    def get_left_child(self):
+        return self.left_child
+    
+    def get_right_child(self):
+        return self.right_child
+    
+    def get_root_val(self):
+        return self.data
+    
+    def set_root_val(self, data):
+        self.data = data
+    
+    def insert_left(self, data):
+        condition = self.left_child!=None
+        if condition:
+            sub_L = self.left_child
+        self.left_child = BinaryTree(data)
+        if condition:
+            self.left_child.left_child = sub_L # type: ignore
+
+    def insert_right(self,data):
+        condition = self.right_child!=None
+        if condition:
+            sub_R = self.right_child
+        self.right_child = BinaryTree(data)
+        if condition:
+            self.right_child.right_child = sub_R # type: ignore
+
+    def __repr__(self):
+        return "BinaryTree[key="+str(self.data)+",left_child="+str(self.left_child)+",right_child="+str(self.right_child)+"]"
+
+class LinearSearcher: #Yash helped with this 1
+    def search(self, numbers, target):
+        for i, num in enumerate(numbers):
+            if num == target:
+                return i
+        return None
+
+class BinarySearcher: #Shoutout YT for helpin with this one
+    def search(sef,numbers, target):
+        low, high, = 0, len(numbers) -1
+        
 def main():
     uls = UnorderedListStack()
     uls.push("1")
