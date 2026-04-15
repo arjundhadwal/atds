@@ -465,10 +465,19 @@ class LinearSearcher: #Yash helped with this 1
                 return i
         return None
 
-class BinarySearcher: #Shoutout YT for helpin with this one
-    def search(sef,numbers, target):
-        low, high, = 0, len(numbers) -1
-        
+class BinarySearcher: #Shoutout Yash for helping me understand this one too
+    def search(self, numbers, target):
+        low, high = 0, len(numbers) - 1
+        while low <= high:
+            middle = (low + high) // 2
+            if numbers[middle] == target:
+                return middle
+            elif numbers[middle] < target:
+                low = middle + 1 #search in the zone higher
+            else:
+                high = middle - 1 #search in the zone lower
+        return None
+
 def main():
     uls = UnorderedListStack()
     uls.push("1")
