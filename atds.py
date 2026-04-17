@@ -479,20 +479,7 @@ class BinarySearcher: #Shoutout Yash for helping me understand this one too
         return None
 
 def main():
-    uls = UnorderedListStack()
-    uls.push("1")
-    uls.push("2")
-    uls.push("3")
-    print(uls)
-    print(uls.peek())
-    print(uls.pop())
-    print(uls)
-    print(uls.size())
-    print(uls.is_empty())
-    uls.pop()
-    uls.pop()
-    print(uls)
-    print(uls.is_empty())
+   pass
 
 
 

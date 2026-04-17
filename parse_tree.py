@@ -32,14 +32,32 @@ def build_parse_tree(tokens:list)->BinaryTree:
         print(current)
     return bt
 
-def evaluate(tree:BinaryTree):
-    return
+def evaluate(thing):
+    operators = { #Yash showed me how to do this. Helps a ton.
+        '+': lambda a, b: a + b,
+        '-': lambda a, b: a - b,
+        '*': lambda a, b: a * b,
+        '/': lambda a, b: a / b,
+    }
+    #know that the top of the tree is always an expression
+    current = thing
+    if current.get_left_child() != None and current.get_right_child() != None:
+        toUse = operators[current.get_root_val()]
+        return toUse(evaluate(current.get_left_child()), evaluate(current.get_right_child()))
+    elif type(current.get_root_val()) == int: #We love recursion.
+        return current.get_root_val() #number
+
+
+
+        
 
 def main():
     fpe = "( 2 + ( 5 * 7 ) )"
+    fpe = "( ( 8 / 2 ) + ( 4 * 3 ) )"
     tokens = fpe.split(" ") #Create list of tokens
     bt = build_parse_tree(tokens)
     result = evaluate(bt)
+    print(result)
 
 if __name__ == "__main__":
     main()
