@@ -53,7 +53,7 @@ def evaluate(thing):
 
 def main():
     fpe = "( 2 + ( 5 * 7 ) )"
-    fpe = "( ( 8 / 2 ) + ( 4 * 3 ) )"
+    fpe = "( ( 40 / 5 ) + ( 4 * 3 ) )"
     tokens = fpe.split(" ") #Create list of tokens
     bt = build_parse_tree(tokens)
     result = evaluate(bt)
